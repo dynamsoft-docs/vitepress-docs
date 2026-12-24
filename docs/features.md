@@ -32,4 +32,4 @@ VitePress routes on the client. Thus only the first page of a visit trips the Al
 - The factory dedupes `vue` and `vitepress`.
 - The factory bundles this theme with `ssr.noExternal` and `optimizeDeps.exclude`.
 
-The site config that the factory wraps can override every setting.
+A setting in the site config overrides the default of the factory. The factory adds its own entries to lists such as `head`, `srcExclude`, and `vite.plugins`.

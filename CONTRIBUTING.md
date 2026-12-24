@@ -37,7 +37,7 @@ stops with an error.
 ## Plain JavaScript files
 
 `src/config.mjs` and `src/typedoc.mjs` are deliberately not TypeScript. They
-are the only files that bare Node executes. VitePress externalizes bare
+are the only files in `src/` that bare Node executes. VitePress externalizes bare
 specifiers when it loads the config of a site, and typedoc loads
 `typedoc.config.mjs` the same way. Node refuses to strip types inside
 `node_modules`, so a TypeScript factory would work in a linked checkout and
