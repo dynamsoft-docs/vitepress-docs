@@ -204,7 +204,7 @@ function writePageMarkdown(siteConfig, siteUrl, captured, meta) {
 		if (!groups.has(dir)) groups.set(dir, []);
 		groups.get(dir)?.push(entry);
 	}
-	const { title = "Documentation", description = "" } = siteConfig.site;
+	const { title, description } = siteConfig.site;
 	const heading = `# ${title}${description ? `\n\n> ${description}` : ""}`;
 	const index = [
 		heading,
