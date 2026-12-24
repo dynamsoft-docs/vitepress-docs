@@ -33,11 +33,8 @@ jobs:
           run-install: |
             - args: ["--frozen-lockfile"]
 
-      - name: Format and lint
+      - name: Format, lint and type check
         run: vp check
-
-      - name: Typecheck
-        run: vp run typecheck
 
       # types/ is committed so installs stay build-free; fail if it has drifted.
       - name: Verify generated declarations are current

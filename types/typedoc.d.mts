@@ -1,3 +1,4 @@
+import { DynamsoftTypedocConfig } from "./types.mjs";
 /**
  * Wrap a docs package's typedoc config with the Dynamsoft defaults; anything
  * the package sets overrides them.
@@ -9,4 +10,4 @@
  * @param {import("./types.js").DynamsoftTypedocConfig} [config]
  * @returns {Record<string, unknown>}
  */
-export declare function defineDynamsoftTypedoc(config?: import("./types.js").DynamsoftTypedocConfig): Record<string, unknown>;
+export declare function defineDynamsoftTypedoc(config?: DynamsoftTypedocConfig): Record<string, unknown>;

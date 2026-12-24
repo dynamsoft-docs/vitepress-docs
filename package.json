@@ -37,8 +37,7 @@
 	},
 	"scripts": {
 		"sync-chrome": "node scripts/sync-chrome.mts",
-		"typecheck": "tsc --noEmit -p tsconfig.json",
-		"types": "tsc -p tsconfig.dts.json",
+		"types": "vp pack",
 		"lint": "vp lint",
 		"fmt": "vp fmt",
 		"check": "vp check"
@@ -48,7 +47,7 @@
 	},
 	"devDependencies": {
 		"@types/node": "^24.0.0",
-		"typescript": "^7.0.0",
+		"vite": "catalog:",
 		"vite-plus": "catalog:"
 	},
 	"peerDependencies": {

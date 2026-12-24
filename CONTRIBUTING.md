@@ -13,14 +13,26 @@ This repository is public, and the package is proprietary.
 
 | Command                | Effect                                                         |
 | ---------------------- | -------------------------------------------------------------- |
-| `vp check`             | Checks the format and the lint rules.                          |
-| `pnpm run typecheck`   | Checks the types of the source.                                |
+| `vp check`             | Checks the format, the lint rules, and the types.              |
 | `pnpm run types`       | Generates `types/` from the JSDoc of the two config factories. |
 | `pnpm run sync-chrome` | Vendors the corporate header and footer.                       |
 
 Commit `types/` with the change that alters it, because CI fails when it is
-stale. The CI workflow `ci.yml` runs the three checks. The pre-commit hook in
+stale. The CI workflow `ci.yml` runs `vp check` and compares `types/`. The pre-commit hook in
 `.vite-hooks/` runs `vp staged`, which formats and lints the staged files.
+
+## The toolchain
+
+Vite+ supplies the formatter, the linter, the type checker, and the generator
+of the declarations. The type checker is tsrs, a Rust port of the TypeScript 7
+compiler, so the package does not depend on `typescript`. `vp pack` writes
+`types/` with the settings under `pack` in `vite.config.ts`. It uses tsrs only
+when it finds no `typescript` package, also in the directories above the
+checkout.
+
+The `vite` entry in `devDependencies` maps the `vite` peer of the package to the
+core of Vite+. Without it, pnpm installs stock Vite for that peer, and `vp pack`
+stops with an error.
 
 ## Plain JavaScript files
 

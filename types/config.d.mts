@@ -1,3 +1,4 @@
+import { DynamsoftThemeConfig } from "./types.mjs";
 /**
  * Wrap a docs site's VitePress config with the Dynamsoft defaults. Anything
  * the site sets wins, and its `head` entries are appended to ours.
@@ -9,7 +10,7 @@
  * @param {import("vitepress").UserConfig<import("./types.js").DynamsoftThemeConfig>} config
  * @returns {import("vitepress").UserConfig<import("./types.js").DynamsoftThemeConfig>}
  */
-export declare function defineDynamsoftConfig(config: import("vitepress").UserConfig<import("./types.js").DynamsoftThemeConfig>): import("vitepress").UserConfig<import("./types.js").DynamsoftThemeConfig>;
+export declare function defineDynamsoftConfig(config: import("vitepress").UserConfig<DynamsoftThemeConfig>): import("vitepress").UserConfig<DynamsoftThemeConfig>;
 /**
  * The generated API reference, for the sidebar rather than the nav.
  * @param {string} [docsDir] docs package directory; defaults to the cwd,
