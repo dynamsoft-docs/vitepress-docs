@@ -10,7 +10,7 @@ Add the package as a git dependency, and add the scripts of a docs site:
 // docs/package.json
 {
 	"scripts": {
-		"api": "typedoc",
+		"api": "ds-docs-api",
 		"dev": "vp run api && vitepress dev",
 		"build": "vp run api && vitepress build",
 		"preview": "vitepress preview",
@@ -24,6 +24,8 @@ Add the package as a git dependency, and add the scripts of a docs site:
 ```
 
 The range `#semver:` matches the version tags of the repository, such as `v0.1.0`. The lockfile of the docs package pins the exact commit. Thus `vp install --frozen-lockfile` gives the same result each time.
+
+The command `ds-docs-api` runs the typedoc of this package. The package brings typedoc, its two plugins, and the TypeScript version that typedoc supports, so the docs package does not list them.
 
 The package manager packs the clone with the usual `files` and `bin` rules. The package ships source and has no `prepare` script, so nothing builds at install time.
 

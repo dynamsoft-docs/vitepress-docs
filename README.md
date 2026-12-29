@@ -9,6 +9,8 @@ The package provides these parts:
 	the doc skin.
 - `defineDynamsoftConfig`, the config factory with the fleet defaults, and
 	`defineDynamsoftTypedoc`, the factory for the API reference.
+- The `ds-docs-api` bin, which generates the API reference with the typedoc of
+	this package.
 - The `ds-docs-build-versions` bin, which builds every version of a site.
 - Every page as markdown for agents, with `llms.txt` and `llms-full.txt`.
 - A reusable GitHub workflow that builds a docs site and deploys it by FTP.

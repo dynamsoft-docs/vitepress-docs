@@ -54,6 +54,11 @@ export function defineDynamsoftTypedoc(config = {}) {
 	/** @type {Record<string, unknown>} */
 	const base = JSON.parse(readFileSync(resolve(themeRoot, "typedoc.base.json"), "utf8"));
 	delete base.$schema;
+	// The plugins are dependencies of this package, so typedoc cannot find them by
+	// name from the docs package.
+	base.plugin = /** @type {string[]} */ (base.plugin).map((name) =>
+		fileURLToPath(import.meta.resolve(name)),
+	);
 	return {
 		...base,
 		// We know both values typedoc would otherwise ask git for, and it needs

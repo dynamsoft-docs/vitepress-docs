@@ -25,10 +25,14 @@ stale. The CI workflow `ci.yml` runs `vp check` and compares `types/`. The pre-c
 
 Vite+ supplies the formatter, the linter, the type checker, and the generator
 of the declarations. The type checker is tsrs, a Rust port of the TypeScript 7
-compiler, so the package does not depend on `typescript`. `vp pack` writes
-`types/` with the settings under `pack` in `vite.config.ts`. It uses tsrs only
-when it finds no `typescript` package, also in the directories above the
-checkout.
+compiler, so the checks of the package do not need `typescript`. `vp pack`
+writes `types/` with the settings under `pack` in `vite.config.ts`.
+
+The package depends on `typescript` only for typedoc, which needs its
+JavaScript API and supports no version after 6.0. Typedoc and its plugins are
+dependencies of the package, and `ds-docs-api` runs them. Thus a docs site
+lists none of them. Raise the `typescript` range when typedoc supports a newer
+version.
 
 The `vite` entry in `devDependencies` maps the `vite` peer of the package to the
 core of Vite+. Without it, pnpm installs stock Vite for that peer, and `vp pack`

@@ -8,6 +8,7 @@
 		"url": "git+https://github.com/dynamsoft-docs/vitepress-docs.git"
 	},
 	"bin": {
+		"ds-docs-api": "./scripts/api.mjs",
 		"ds-docs-build-versions": "./scripts/build-versions.mjs",
 		"ds-docs-npm-readme": "./scripts/npm-readme.mjs"
 	},
@@ -43,7 +44,11 @@
 		"check": "vp check"
 	},
 	"dependencies": {
-		"markdown-it-github-alerts": "^1.0.1"
+		"markdown-it-github-alerts": "^1.0.1",
+		"typedoc": "^0.28.20",
+		"typedoc-plugin-markdown": "^4.14.1",
+		"typedoc-vitepress-theme": "^1.1.4",
+		"typescript": "~6.0.3"
 	},
 	"devDependencies": {
 		"@types/node": "^24.0.0",
